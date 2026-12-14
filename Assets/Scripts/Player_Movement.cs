@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class Player_Movement : MonoBehaviour
 {
+    [SerializeField] 
+    private float speed = 5f;
+    
     private PlayerInput _customInputActions;
 
     private CharacterController _characterController;
@@ -41,8 +44,8 @@ public class Player_Movement : MonoBehaviour
         {
             Vector3 movementPositionVector = _customInputActions.actions["Walk"].ReadValue<Vector3>();
             Debug.Log("Moviendo personaje");
-            _characterController.SimpleMove(new Vector3(movementPositionVector.x*10, movementPositionVector.y*10,
-                movementPositionVector.z*10));
+            _characterController.SimpleMove(new Vector3(movementPositionVector.x*speed, movementPositionVector.y*speed,
+                movementPositionVector.z*speed));
         }
         // ------Forma mas incial de comprobar que el evento se ha disparado.-----------
         // if (customInputActions.actions["Jump"].triggered) 

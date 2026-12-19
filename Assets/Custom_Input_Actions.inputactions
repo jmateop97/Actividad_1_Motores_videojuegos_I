@@ -40,19 +40,19 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "9346ff8a-0895-40c1-ab57-527ced3fe4d5",
+                    "id": "a3b6560b-41e4-490d-9c57-b7b3a42c6959",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard",
+                    "groups": "",
                     "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "a3b6560b-41e4-490d-9c57-b7b3a42c6959",
-                    "path": "<Keyboard>/space",
+                    "id": "c1fd0f3b-f39a-4ca0-99b5-e2c3d26042a5",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -94,40 +94,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Right",
-                    "id": "39872529-8ba8-4e7e-855d-8a97bcfd32e7",
-                    "path": "OneModifier",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Run",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "modifier",
-                    "id": "f3ad02fa-7e18-496e-850b-d7341a28f873",
-                    "path": "<Keyboard>/shift",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard",
-                    "action": "Run",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "binding",
-                    "id": "7e0dc433-12bd-4cfc-84a3-268924efb883",
-                    "path": "<Keyboard>/d",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard",
-                    "action": "Run",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Left",
+                    "name": "Left_Gamepad",
                     "id": "d108b81a-f1bb-4d11-b643-1e4551b9d890",
                     "path": "OneModifier",
                     "interactions": "",
@@ -140,7 +107,7 @@
                 {
                     "name": "modifier",
                     "id": "c5e3a352-7719-4cd2-9382-2d8eee62b36a",
-                    "path": "<Keyboard>/shift",
+                    "path": "<Gamepad>/leftStick/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -151,7 +118,7 @@
                 {
                     "name": "binding",
                     "id": "62af7f33-c4e2-4527-84b3-fc5e52887294",
-                    "path": "<Keyboard>/a",
+                    "path": "<Gamepad>/leftStickPress",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -193,6 +160,39 @@
                     "isPartOfComposite": true
                 },
                 {
+                    "name": "Right_Gamepad",
+                    "id": "cdd6ffc9-3d6d-4b89-ba5f-706f2134b977",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "79ddddaf-5944-4173-b01d-75c5af65c2b8",
+                    "path": "<Gamepad>/leftStick/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "838e5a34-ffb9-482f-a2a4-727b5a2c9867",
+                    "path": "<Gamepad>/leftStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
                     "name": "Forward",
                     "id": "87ce5f69-8b21-4042-aa9e-26abd2fcfcea",
                     "path": "OneModifier",
@@ -218,6 +218,39 @@
                     "name": "binding",
                     "id": "2ff25a36-69c5-46f7-a30e-241b77328609",
                     "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Forward_Gamepad",
+                    "id": "d54c4cb3-8e97-4975-b03a-3c4b2f0b4b26",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "79ffa16e-fbca-4303-9091-6a35992f2e85",
+                    "path": "<Gamepad>/leftStick/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "6dda7cbd-78fe-421d-ae58-11f8e5ddbb06",
+                    "path": "<Gamepad>/leftStickPress",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -259,74 +292,41 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "3D Vector",
-                    "id": "b54bc083-04e7-4eb2-aee4-ec9cf27f47ab",
-                    "path": "3DVector(mode=1)",
+                    "name": "Backward_Gamepad",
+                    "id": "6794157d-2f5f-4349-bb01-8db4c98c93a1",
+                    "path": "OneModifier",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Run",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "b474408b-04c7-463c-814b-aace7fa66ebe",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard",
-                    "action": "Walk",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "down",
-                    "id": "0ea7c138-16f3-4b16-83c2-e6f4f4a2a5c5",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard",
-                    "action": "Walk",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "d78f8f26-7095-4135-a9a0-5d2c6823d62e",
-                    "path": "<Keyboard>/d",
+                    "name": "modifier",
+                    "id": "51704398-9f16-4293-9b32-f27f9b496cdc",
+                    "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Run",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "forward",
-                    "id": "0c4452cf-4390-4385-9d36-3b2c4284d147",
-                    "path": "<Keyboard>/w",
+                    "name": "binding",
+                    "id": "389463be-b9ef-4ea3-8591-ecab1ead8cc8",
+                    "path": "<Gamepad>/leftStickPress",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "backward",
-                    "id": "a06c41cd-27c4-49d3-90ed-b1968d753980",
-                    "path": "<Keyboard>/s",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Walk",
+                    "action": "Run",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "3D Vector",
-                    "id": "10ee8ca3-47e0-49ba-9cc8-39e263cbd121",
+                    "id": "eeb5e08a-07cc-4b5b-a0dd-ac0db142e80b",
                     "path": "3DVector",
                     "interactions": "",
                     "processors": "",
@@ -337,29 +337,29 @@
                 },
                 {
                     "name": "up",
-                    "id": "45301c0b-e778-4530-ab51-fa943a1ea8d4",
+                    "id": "ebe099c8-4e38-4de3-8168-90dea6a86669",
                     "path": "",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard",
+                    "groups": "",
                     "action": "Walk",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "down",
-                    "id": "b8388654-88e6-4cdd-84c0-ea364da085fa",
+                    "id": "cdc320a0-d424-4bb8-9018-0be28183c4ad",
                     "path": "",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard",
+                    "groups": "",
                     "action": "Walk",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "left",
-                    "id": "bbeda807-e356-49d3-8d6c-d5f7d8cfaad3",
+                    "id": "fc512969-8596-49cc-b105-2bbca6208d7d",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
@@ -370,7 +370,7 @@
                 },
                 {
                     "name": "right",
-                    "id": "11b1f87f-0150-4599-b593-cae91078ff67",
+                    "id": "780917f9-5865-488a-a4d2-46088c56ba88",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
@@ -381,7 +381,7 @@
                 },
                 {
                     "name": "forward",
-                    "id": "398b8902-67a0-4331-8fe0-b22d11194d54",
+                    "id": "16253391-e7fe-430c-b7e9-3a63ef8fd7fb",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
@@ -392,8 +392,85 @@
                 },
                 {
                     "name": "backward",
-                    "id": "d5a6e228-b8b3-4c87-b58e-8fb54388adcb",
+                    "id": "f2bf5288-9dbe-4bc3-ad50-1260453d7f34",
                     "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "3D Vector",
+                    "id": "9e898388-b177-426f-a289-e0bbf39c19ec",
+                    "path": "3DVector",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "up",
+                    "id": "156afb6a-6b80-4269-8481-4a41cb9a0364",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "down",
+                    "id": "97307444-b852-49ef-aa32-6ada845b6512",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "left",
+                    "id": "a441eb2b-f11b-4e86-9d2e-328cc633a46d",
+                    "path": "<Gamepad>/leftStick/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "right",
+                    "id": "2c9cbbff-033c-4f6e-99e0-da2102e616f0",
+                    "path": "<Gamepad>/leftStick/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "forward",
+                    "id": "d404e2a5-fcd7-4915-bf90-d3a1348c8c14",
+                    "path": "<Gamepad>/leftStick/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "backward",
+                    "id": "fea4ed4e-8bc8-49e9-8f80-019ac36a3c40",
+                    "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -404,22 +481,5 @@
             ]
         }
     ],
-    "controlSchemes": [
-        {
-            "name": "Keyboard&Mouse",
-            "bindingGroup": "Keyboard&Mouse",
-            "devices": [
-                {
-                    "devicePath": "<Keyboard>",
-                    "isOptional": false,
-                    "isOR": false
-                },
-                {
-                    "devicePath": "<Mouse>",
-                    "isOptional": false,
-                    "isOR": false
-                }
-            ]
-        }
-    ]
+    "controlSchemes": []
 }

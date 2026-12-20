@@ -54135,7 +54135,7 @@ Transform:
   m_GameObject: {fileID: 310704193}
   serializedVersion: 2
   m_LocalRotation: {x: 0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: 2, y: 1.378, z: -13}
+  m_LocalPosition: {x: 2, y: 1.1, z: -13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -55596,9 +55596,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player_Movement
   walkSpeed: 2.5
   runSpeed: 5
+  crouchSpeed: 1.25
   _walkReference: {fileID: 7474520203686984757, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _jumpReference: {fileID: 6852643614312026414, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _runReference: {fileID: -8529776054616084549, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
+  _crouchReference: {fileID: 8028335406551777059, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
 --- !u!143 &430820094
 CharacterController:
   m_ObjectHideFlags: 0
@@ -193027,7 +193029,7 @@ Transform:
   m_GameObject: {fileID: 1383874507}
   serializedVersion: 2
   m_LocalRotation: {x: 0.08715578, y: 0, z: 0, w: 0.9961947}
-  m_LocalPosition: {x: 2, y: 1.378, z: -13}
+  m_LocalPosition: {x: 2, y: 1.1, z: -13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -394890,7 +394892,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3255740793043821664, guid: ede0d14f19d55d0499e414fc1d69552f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.122
+      value: -1.4
       objectReference: {fileID: 0}
     - target: {fileID: 3255740793043821664, guid: ede0d14f19d55d0499e414fc1d69552f, type: 3}
       propertyPath: m_LocalPosition.z

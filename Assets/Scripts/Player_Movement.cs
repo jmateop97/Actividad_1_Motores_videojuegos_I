@@ -11,8 +11,10 @@ public class Player_Movement : MonoBehaviour
     private float walkSpeed = 2.5f;
     [SerializeField]
     private float runSpeed = 5f;
+    [SerializeField] 
+    private float crouchSpeed = 1.25f;
 
-    private float finalSpeed = 0f;
+    private float _finalSpeed = 0f;
     
     [Header("Input actions references")]
     [SerializeField]
@@ -21,15 +23,19 @@ public class Player_Movement : MonoBehaviour
     private InputActionReference _jumpReference;
     [SerializeField] 
     private InputActionReference _runReference;
+    [SerializeField] 
+    private InputActionReference _crouchReference;
     
     
     private CharacterController _characterController;
 
     private Animator _animator;
 
-    private bool walkTriggered;
+    private bool _walkTriggered;
 
-    private bool runTriggered;
+    private bool _runTriggered;
+
+    private bool _crouchTriggered;
 
     private void Awake()
     {
@@ -42,6 +48,7 @@ public class Player_Movement : MonoBehaviour
         _walkReference.action.Enable();
         _jumpReference.action.Enable();
         _runReference.action.Enable();
+        _crouchReference.action.Enable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -53,41 +60,60 @@ public class Player_Movement : MonoBehaviour
          // Es decir, que cada vez que se desencadena el evento started del conjunto de actions "Movement", se llamará
          // al método "StartWalkActions".
         _walkReference.action.started += StartWalkActions;
-        // En este caso, cuando se termine de pulsar la tecla, se llamará al método "StopMovementActions"
-        _jumpReference.action.started += StartJumpAction;
-        _runReference.action.started += StartRunningActions;
-
         _walkReference.action.canceled += StopWalkActions;
+        _jumpReference.action.started += StartJumpAction;
         _jumpReference.action.canceled += StopJumpActions;
+        _runReference.action.started += StartRunningActions;
         _runReference.action.canceled += StopRunningActions;
+        _crouchReference.action.started += StartCrouchingActions;
+        _crouchReference.action.canceled += StopCrouchingActions;
+
     }
-
-
 
     // Update is called once per frame
     void Update()
     {
-        if (walkTriggered || runTriggered)
+        if (_walkTriggered)
         {
-            finalSpeed = walkTriggered ? walkSpeed : runSpeed;
+            if (_runTriggered)
+            {
+                _finalSpeed = _crouchTriggered ? runSpeed/2f : runSpeed;
+            }
+
+            else
+            {
+                _finalSpeed = _crouchTriggered ? crouchSpeed : walkSpeed;
+            }
+            
             Vector3 movementPositionVector = _walkReference.action.ReadValue<Vector3>();
+            
+            // Teniendo un máximo (Valor definido para _finalSpeed) dependiendo de lo que movamos el stick, iremos más o menos rápido.
+            // Pásamos a positivo los valores negativos para poder comparar los valores.
+            float movementXPosition = movementPositionVector.x < 0 ? movementPositionVector.x * -1 : movementPositionVector.x;
+            float movementYPosition = movementPositionVector.y < 0 ? movementPositionVector.y * -1 : movementPositionVector.y;
+            float movementZPosition = movementPositionVector.z < 0 ? movementPositionVector.z * -1 : movementPositionVector.z;
+            _finalSpeed *= Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
+            
+            Debug.Log("Final Speed: " + _finalSpeed);
             changePlayerLookDirection(movementPositionVector);
-            _characterController.SimpleMove(new Vector3(movementPositionVector.x*finalSpeed,0f,
-                movementPositionVector.z*finalSpeed));
+            _characterController.SimpleMove(new Vector3(movementPositionVector.x*_finalSpeed,0f,
+                movementPositionVector.z*_finalSpeed));
             
         }
-        _animator.SetFloat("Speed",finalSpeed);
+        _animator.SetFloat("Speed",_finalSpeed);
+        _animator.SetBool("Crouch",_crouchTriggered);
+
     }
 
     void StartWalkActions(InputAction.CallbackContext ctx)
     {
-        walkTriggered = true;
+        _walkTriggered = true;
     }
 
     void StopWalkActions(InputAction.CallbackContext ctx)
     {
-        walkTriggered = false;
-        finalSpeed = 0f;
+        _walkTriggered = false;
+        _finalSpeed = 0f;
     }
 
     void StartJumpAction(InputAction.CallbackContext ctx)
@@ -100,14 +126,25 @@ public class Player_Movement : MonoBehaviour
     
     void StartRunningActions(InputAction.CallbackContext ctx)
     {
-        runTriggered = true;
-        walkTriggered = false;
+        _runTriggered = true;
     }
 
     void StopRunningActions(InputAction.CallbackContext ctx)
     {
-        runTriggered = false;
-        walkTriggered = true;
+        _runTriggered = false;
+        _walkTriggered = true;
+    }
+    
+    void StartCrouchingActions(InputAction.CallbackContext obj)
+    {
+        Debug.Log("AGÁCHATE");
+        _crouchTriggered = !_crouchTriggered;
+
+    }
+    
+    void StopCrouchingActions(InputAction.CallbackContext obj)
+    {
+        //_crouchTriggered = false;
     }
 
     /**

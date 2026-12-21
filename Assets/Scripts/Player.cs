@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 [RequireComponent(typeof(CharacterController))]
-public class Player_Movement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [Header("Speed options")]
     [SerializeField] 
@@ -25,7 +25,10 @@ public class Player_Movement : MonoBehaviour
     private InputActionReference _runReference;
     [SerializeField] 
     private InputActionReference _crouchReference;
-    
+    [SerializeField]
+    private InputActionReference _aimReference;
+    [SerializeField]
+    private InputActionReference _shootReference;
     
     private CharacterController _characterController;
 
@@ -36,6 +39,14 @@ public class Player_Movement : MonoBehaviour
     private bool _runTriggered;
 
     private bool _crouchTriggered;
+
+    private bool _aimTriggered;
+
+    private bool _shootTriggered;
+
+    private Gun _gunInfo;
+
+    private bool _drawedGun;
 
     private void Awake()
     {
@@ -49,6 +60,8 @@ public class Player_Movement : MonoBehaviour
         _jumpReference.action.Enable();
         _runReference.action.Enable();
         _crouchReference.action.Enable();
+        _aimReference.action.Enable();
+        _shootReference.action.Enable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -67,11 +80,30 @@ public class Player_Movement : MonoBehaviour
         _runReference.action.canceled += StopRunningActions;
         _crouchReference.action.started += StartCrouchingActions;
         _crouchReference.action.canceled += StopCrouchingActions;
+        _aimReference.action.started += StartAimingActions;
+        _aimReference.action.canceled += StopAimingActions;
+        _shootReference.action.started += StartShootingActions;
+        _shootReference.action.canceled += StopShootingActions;
 
     }
 
     // Update is called once per frame
     void Update()
+    {
+        calculateMovementAndAnimations();
+
+        _animator.SetFloat("Speed",_finalSpeed);
+        _animator.SetBool("Crouch",_crouchTriggered);
+        _animator.SetBool("drawedGun",_drawedGun);
+        _animator.SetBool("Aim",_aimTriggered);
+        _animator.SetBool("Shoot",_shootTriggered);
+        _finalSpeed = 0;
+    }
+    
+    /**
+     * 
+     */
+    void calculateMovementAndAnimations()
     {
         if (_walkTriggered)
         {
@@ -94,14 +126,12 @@ public class Player_Movement : MonoBehaviour
             float movementZPosition = movementPositionVector.z < 0 ? movementPositionVector.z * -1 : movementPositionVector.z;
             _finalSpeed *= Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
             
-            Debug.Log("Final Speed: " + _finalSpeed);
+            //Debug.Log("Final Speed: " + _finalSpeed);
             changePlayerLookDirection(movementPositionVector);
             _characterController.SimpleMove(new Vector3(movementPositionVector.x*_finalSpeed,0f,
                 movementPositionVector.z*_finalSpeed));
             
         }
-        _animator.SetFloat("Speed",_finalSpeed);
-        _animator.SetBool("Crouch",_crouchTriggered);
 
     }
 
@@ -146,6 +176,26 @@ public class Player_Movement : MonoBehaviour
     {
         //_crouchTriggered = false;
     }
+    
+    void StartAimingActions(InputAction.CallbackContext obj)
+    {
+        _aimTriggered = true;
+    }
+
+    void StopAimingActions(InputAction.CallbackContext obj)
+    {
+        _aimTriggered = false;
+    }
+    
+    void StartShootingActions(InputAction.CallbackContext obj)
+    {
+        _shootTriggered = _aimTriggered;
+    }
+    
+    void StopShootingActions(InputAction.CallbackContext obj)
+    {
+        _shootTriggered = false;
+    }
 
     /**
      * Gira el personaje para que mire hacia donde se está moviendo.
@@ -158,6 +208,18 @@ public class Player_Movement : MonoBehaviour
         // Quaternion.RotateTowards nos hace esa rotación de manera más suave. Hay que pasarle la rotación actual, la objetivo y
         // la velocidad a la que queremos ir girando. Con Time.deltaTime hacemos que el tiempo para girar sea el mismo independiente
         // de los FPS a los que vaya el juego.
-        this.transform.rotation = Quaternion.RotateTowards(transform.rotation.normalized,Quaternion.LookRotation(movementDirection),720f*Time.deltaTime);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation.normalized,Quaternion.LookRotation(movementDirection),720f*Time.deltaTime);
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.gameObject.CompareTag("Gun"))
+        {
+            Debug.Log("El jugador ha conseguido el arma.");
+            _gunInfo = hit.gameObject.GetComponent<Gun>();
+            Debug.Log("Info de arma obtenida: Capacidad del cargador: " + _gunInfo.GetGunChargertCapacity() + "/n Balas totales: " + _gunInfo.GetCurrentBullets());
+            hit.gameObject.gameObject.SetActive(false);
+            _drawedGun = true;
+        }
     }
 }

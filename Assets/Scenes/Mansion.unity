@@ -55603,6 +55603,9 @@ MonoBehaviour:
   _crouchReference: {fileID: 8028335406551777059, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _aimReference: {fileID: 2736967552692701191, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _shootReference: {fileID: -3069258848249485002, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
+  _meleeReference: {fileID: -6904777040380007207, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
+  _drawGunReference: {fileID: 7322465718600541460, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
+  _lookReference: {fileID: -4786023801708338588, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
 --- !u!143 &430820094
 CharacterController:
   m_ObjectHideFlags: 0

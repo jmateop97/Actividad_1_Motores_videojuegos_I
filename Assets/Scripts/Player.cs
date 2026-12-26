@@ -29,6 +29,12 @@ public class Player : MonoBehaviour
     private InputActionReference _aimReference;
     [SerializeField]
     private InputActionReference _shootReference;
+    [SerializeField] 
+    private InputActionReference _meleeReference;
+    [SerializeField] 
+    private InputActionReference _drawGunReference;
+    [SerializeField] 
+    private InputActionReference _lookReference;
     
     private CharacterController _characterController;
 
@@ -48,6 +54,12 @@ public class Player : MonoBehaviour
 
     private bool _drawedGun;
 
+    private bool _aimingBackwards;
+    
+    private bool _meleeTriggered;
+    
+    private bool lookTriggered;
+
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
@@ -62,6 +74,8 @@ public class Player : MonoBehaviour
         _crouchReference.action.Enable();
         _aimReference.action.Enable();
         _shootReference.action.Enable();
+        _meleeReference.action.Enable();
+        _drawGunReference.action.Enable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -84,19 +98,32 @@ public class Player : MonoBehaviour
         _aimReference.action.canceled += StopAimingActions;
         _shootReference.action.started += StartShootingActions;
         _shootReference.action.canceled += StopShootingActions;
+        _meleeReference.action.started += StartMeleeActions;
+        _meleeReference.action.canceled += StopMeleeActions;
+        _drawGunReference.action.started += StartDrawingGunActions;
+        _drawGunReference.action.canceled += StopDrawingGunActions;
+        _lookReference.action.started += StartLookingActions;
+        _lookReference.action.canceled += StopLookingActions;
 
     }
+
+
 
     // Update is called once per frame
     void Update()
     {
-        calculateMovementAndAnimations();
-
-        _animator.SetFloat("Speed",_finalSpeed);
-        _animator.SetBool("Crouch",_crouchTriggered);
-        _animator.SetBool("drawedGun",_drawedGun);
-        _animator.SetBool("Aim",_aimTriggered);
-        _animator.SetBool("Shoot",_shootTriggered);
+        if (!_animator.GetCurrentAnimatorStateInfo(0).IsTag("MeleeAttack"))
+        {
+            calculateMovementAndAnimations();
+            //Debug.Log("FINAL SPEED IS: " + _finalSpeed);
+            _animator.SetFloat("Speed",_finalSpeed);
+            _animator.SetBool("Crouch",_crouchTriggered);
+            _animator.SetBool("drawedGun",_drawedGun);
+            _animator.SetBool("Aim",_aimTriggered);
+            _animator.SetBool("Shoot",_shootTriggered);
+            _animator.SetBool("aimingBackwards",_aimingBackwards);
+        }
+        _animator.SetBool("Melee",_meleeTriggered);
         _finalSpeed = 0;
     }
     
@@ -107,30 +134,47 @@ public class Player : MonoBehaviour
     {
         if (_walkTriggered)
         {
-            if (_runTriggered)
-            {
-                _finalSpeed = _crouchTriggered ? runSpeed/2f : runSpeed;
-            }
-
-            else
-            {
-                _finalSpeed = _crouchTriggered ? crouchSpeed : walkSpeed;
-            }
-            
             Vector3 movementPositionVector = _walkReference.action.ReadValue<Vector3>();
-            
             // Teniendo un máximo (Valor definido para _finalSpeed) dependiendo de lo que movamos el stick, iremos más o menos rápido.
             // Pásamos a positivo los valores negativos para poder comparar los valores.
             float movementXPosition = movementPositionVector.x < 0 ? movementPositionVector.x * -1 : movementPositionVector.x;
             float movementYPosition = movementPositionVector.y < 0 ? movementPositionVector.y * -1 : movementPositionVector.y;
             float movementZPosition = movementPositionVector.z < 0 ? movementPositionVector.z * -1 : movementPositionVector.z;
-            _finalSpeed *= Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
+            _aimingBackwards = false;   
+            _finalSpeed = walkSpeed * Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
+            if (_crouchTriggered)
+            {
+                _finalSpeed = crouchSpeed * Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
+                _aimingBackwards = false;
+                _finalSpeed = _aimTriggered?0f:_finalSpeed;
+            }
+            
+            else if (_runTriggered)
+            {
+                if (_aimingBackwards)
+                {
+                    _finalSpeed = walkSpeed * Math.Max(Math.Max(movementXPosition, movementYPosition), movementZPosition);
+                }
+                else
+                {
+                    _finalSpeed = _crouchTriggered ? runSpeed/2f : runSpeed;
+                }
+            }
+
             
             //Debug.Log("Final Speed: " + _finalSpeed);
-            changePlayerLookDirection(movementPositionVector);
-            _characterController.SimpleMove(new Vector3(movementPositionVector.x*_finalSpeed,0f,
-                movementPositionVector.z*_finalSpeed));
-            
+                _characterController.SimpleMove(new Vector3(movementPositionVector.x*_finalSpeed,0f,
+                    movementPositionVector.z*_finalSpeed));
+
+            changePlayerLookDirection(movementPositionVector,false);
+        }
+        else
+        {
+            if (lookTriggered)
+            {
+                Vector2 rotationPositionVector = _lookReference.action.ReadValue<Vector2>();
+                changePlayerLookDirection(new Vector3(rotationPositionVector.x,0f,rotationPositionVector.y),true);
+            }
         }
 
     }
@@ -156,7 +200,7 @@ public class Player : MonoBehaviour
     
     void StartRunningActions(InputAction.CallbackContext ctx)
     {
-        _runTriggered = true;
+        _runTriggered = !_aimTriggered;
     }
 
     void StopRunningActions(InputAction.CallbackContext ctx)
@@ -179,7 +223,18 @@ public class Player : MonoBehaviour
     
     void StartAimingActions(InputAction.CallbackContext obj)
     {
-        _aimTriggered = true;
+        if (_gunInfo != null)
+        {
+            if (_crouchTriggered)
+            {
+                _aimTriggered = _finalSpeed == 0f && _drawedGun;
+            }
+            else if (!_runTriggered)
+            {
+                _aimTriggered = _drawedGun;
+            }
+        }
+
     }
 
     void StopAimingActions(InputAction.CallbackContext obj)
@@ -196,19 +251,54 @@ public class Player : MonoBehaviour
     {
         _shootTriggered = false;
     }
+    
+    void StartMeleeActions(InputAction.CallbackContext obj)
+    {
+        _meleeTriggered = true;
+        Debug.Log("Atacando");
+    }
+
+    void StopMeleeActions(InputAction.CallbackContext obj)
+    {
+        _meleeTriggered = false;
+    }
+    
+    void StartDrawingGunActions(InputAction.CallbackContext obj)
+    {
+        _drawedGun = _gunInfo != null && !_drawedGun;
+        Debug.Log(_drawedGun?"Desenfundada arma":"Enfundo arma");
+
+    }
+    void StopDrawingGunActions(InputAction.CallbackContext obj)
+    {
+    }
+    
+   void StartLookingActions(InputAction.CallbackContext obj)
+   {
+       lookTriggered = _aimTriggered;
+       Debug.Log(lookTriggered?"ROTANDO EN APUNTADO":"");
+
+   }
+
+    void StopLookingActions(InputAction.CallbackContext obj)
+    {
+        lookTriggered = false;
+        Debug.Log("YA NO ROTO EN APUNTADO");
+    }
 
     /**
      * Gira el personaje para que mire hacia donde se está moviendo.
      * @param movementDirecion - Me dice hacia donde me estoy moviendo.
      */
-    private void changePlayerLookDirection(Vector3 movementDirection)
+    private void changePlayerLookDirection(Vector3 movementDirection, bool aiming)
     {
         // Quaternion.LookRotation me dice qué rotación se tendría que aplicar para que el personaje mire hacia la dirección
         // que le hemos pasado. Asignamos esa rotación al componente transform.
         // Quaternion.RotateTowards nos hace esa rotación de manera más suave. Hay que pasarle la rotación actual, la objetivo y
         // la velocidad a la que queremos ir girando. Con Time.deltaTime hacemos que el tiempo para girar sea el mismo independiente
         // de los FPS a los que vaya el juego.
-        transform.rotation = Quaternion.RotateTowards(transform.rotation.normalized,Quaternion.LookRotation(movementDirection),720f*Time.deltaTime);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation.normalized,
+            Quaternion.LookRotation(movementDirection),aiming?180f*Time.deltaTime:720f*Time.deltaTime);
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)

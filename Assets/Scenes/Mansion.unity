@@ -72276,6 +72276,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_actions
   gunPanel: {fileID: 1127409848}
+  currentGunChargerBullets: {fileID: 835509164}
+  totalGunChargerBullets: {fileID: 1586763774}
 --- !u!1001 &465829215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -195963,7 +195965,7 @@ GameObject:
   - component: {fileID: 1586763777}
   - component: {fileID: 1586763776}
   m_Layer: 5
-  m_Name: Balas_cargador (2)
+  m_Name: Balas_totales
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -196593,6 +196595,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   gunChargerCapacity: 12
   currentBullets: 10
+  currentChargerBullets: 0
 --- !u!54 &1595051813
 Rigidbody:
   m_ObjectHideFlags: 0

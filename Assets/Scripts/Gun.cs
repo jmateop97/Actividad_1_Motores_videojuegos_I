@@ -9,6 +9,8 @@ public class Gun : MonoBehaviour
     private short gunChargerCapacity;
     [SerializeField] 
     private short currentBullets;
+    [SerializeField] 
+    private int currentChargerBullets;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,5 +36,15 @@ public class Gun : MonoBehaviour
     public short GetCurrentBullets()
     {
         return currentBullets;
+    }
+    
+    public int GetCurrentChargerBullets()
+    {
+        return currentChargerBullets;
+    }
+
+    public void SetCurrentChargerBullets()
+    {
+        currentChargerBullets -= 1;
     }
 }

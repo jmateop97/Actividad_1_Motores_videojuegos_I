@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Gun
+  - UI
+  - Gun_panel_ammo_info
   layers:
   - Default
   - TransparentFX

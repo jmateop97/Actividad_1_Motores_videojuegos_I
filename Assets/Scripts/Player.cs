@@ -35,6 +35,8 @@ public class Player : MonoBehaviour
     private InputActionReference _drawGunReference;
     [SerializeField] 
     private InputActionReference _lookReference;
+
+    private UI_actions _uiActions;
     
     private CharacterController _characterController;
 
@@ -64,6 +66,7 @@ public class Player : MonoBehaviour
     {
         _characterController = GetComponent<CharacterController>();
         _animator = GetComponent<Animator>();
+        _uiActions = GameObject.FindWithTag("UI").GetComponent<UI_actions>();
     }
 
     private void OnEnable()
@@ -267,6 +270,7 @@ public class Player : MonoBehaviour
     {
         _drawedGun = _gunInfo != null && !_drawedGun;
         Debug.Log(_drawedGun?"Desenfundada arma":"Enfundo arma");
+        _uiActions.ToogleGunPanelVisibility(_drawedGun);
 
     }
     void StopDrawingGunActions(InputAction.CallbackContext obj)
@@ -303,13 +307,12 @@ public class Player : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (hit.gameObject.CompareTag("Gun"))
-        {
-            Debug.Log("El jugador ha conseguido el arma.");
-            _gunInfo = hit.gameObject.GetComponent<Gun>();
-            Debug.Log("Info de arma obtenida: Capacidad del cargador: " + _gunInfo.GetGunChargertCapacity() + "/n Balas totales: " + _gunInfo.GetCurrentBullets());
-            hit.gameObject.gameObject.SetActive(false);
-            _drawedGun = true;
-        }
+        if (!hit.gameObject.CompareTag("Gun")) return;
+        Debug.Log("El jugador ha conseguido el arma.");
+        _gunInfo = hit.gameObject.GetComponent<Gun>();
+        Debug.Log("Info de arma obtenida: Capacidad del cargador: " + _gunInfo.GetGunChargertCapacity() + "/n Balas totales: " + _gunInfo.GetCurrentBullets());
+        hit.gameObject.gameObject.SetActive(false);
+        _drawedGun = true;
+        _uiActions.ToogleGunPanelVisibility(_drawedGun);
     }
 }

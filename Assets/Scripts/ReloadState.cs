@@ -35,11 +35,21 @@ public class ReloadState : StateMachineBehaviour
     //    // Implement code that sets up animation IK (inverse kinematics)
     //}
 
+    /**
+     * Method that will trigger the reload of the current gun that the player is using. It will run, once the reloading
+     * gun animation is finished.
+     */
     public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         _player = animator.GetComponent<Player>();
-        Debug.Log("Ha terminado la animación de recargar.");
-        _player.ReloadGun();
+        // To avoid reloading when the animation is interrumpted, the state of the animation is checked. If it's equal
+        // or bigger than 0.9f, the animation is considered finished.
+        if (stateInfo.normalizedTime >= 0.9f)
+        {
+            Debug.Log("Ha terminado la animación de recargar.");
+            _player.ReloadGun();
+        }
+
     } 
 
 }

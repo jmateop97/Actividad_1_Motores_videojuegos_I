@@ -10,7 +10,7 @@ public class UI_actions : MonoBehaviour
     [SerializeField]
     private GameObject currentGunChargerBullets;
     [SerializeField] 
-    private GameObject totalGunChargerBullets;
+    private GameObject totalGunBullets;
 
     private void Awake()
     {
@@ -31,15 +31,18 @@ public class UI_actions : MonoBehaviour
     /**
      * Enables the gun panel. When drawing a gun or picking one for the first time.
      */
-    public void ToogleGunPanelVisibility(bool visible)
+    public void ToogleGunPanelVisibility(bool visible,Gun gunInfo)
     {
-        
+        currentGunChargerBullets.GetComponent<TextMeshProUGUI>().SetText(gunInfo.GetCurrentChargerBullets().ToString());
+        totalGunBullets.GetComponent<TextMeshProUGUI>().SetText(gunInfo.GetBulletsInInventory().ToString());
         gunPanel.SetActive(visible);
     }
 
     public void DecreaseGunChargerBulletsNumber(Gun gunInfo)
     {
-        //currentGunChargerBullets.GetComponent<TextMeshPro>().SetText(gunInfo.getCurrent);
+        Debug.Log(gunInfo.GetCurrentBullets() + "|" + gunInfo.GetCurrentChargerBullets() + "|" + gunInfo.GetGunChargertCapacity());
+        currentGunChargerBullets.GetComponent<TextMeshProUGUI>().SetText(gunInfo.GetCurrentChargerBullets().ToString());
+        totalGunBullets.GetComponent<TextMeshProUGUI>().SetText(gunInfo.GetBulletsInInventory().ToString());
     }
     
     

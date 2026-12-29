@@ -35,6 +35,8 @@ public class Player : MonoBehaviour
     private InputActionReference _drawGunReference;
     [SerializeField] 
     private InputActionReference _lookReference;
+    [SerializeField]
+    private InputActionReference _reloadReference;
 
     private UI_actions _uiActions;
     
@@ -61,12 +63,15 @@ public class Player : MonoBehaviour
     private bool _meleeTriggered;
     
     private bool lookTriggered;
+    
+    private bool _reloadTriggered;
 
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();
         _animator = GetComponent<Animator>();
         _uiActions = GameObject.FindWithTag("UI").GetComponent<UI_actions>();
+        Debug.Log("Gráfica en uso: " + SystemInfo.graphicsDeviceName);
     }
 
     private void OnEnable()
@@ -79,6 +84,7 @@ public class Player : MonoBehaviour
         _shootReference.action.Enable();
         _meleeReference.action.Enable();
         _drawGunReference.action.Enable();
+        _reloadReference.action.Enable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -107,8 +113,12 @@ public class Player : MonoBehaviour
         _drawGunReference.action.canceled += StopDrawingGunActions;
         _lookReference.action.started += StartLookingActions;
         _lookReference.action.canceled += StopLookingActions;
+        _reloadReference.action.started += StartReloadingActions;
+        _reloadReference.action.canceled += StopReloadingActions;
+
 
     }
+
 
 
 
@@ -117,7 +127,7 @@ public class Player : MonoBehaviour
     {
         if (!_animator.GetCurrentAnimatorStateInfo(0).IsTag("MeleeAttack"))
         {
-            calculateMovementAndAnimations();
+            CalculateMovementAndAnimations();
             //Debug.Log("FINAL SPEED IS: " + _finalSpeed);
             _animator.SetFloat("Speed",_finalSpeed);
             _animator.SetBool("Crouch",_crouchTriggered);
@@ -125,6 +135,7 @@ public class Player : MonoBehaviour
             _animator.SetBool("Aim",_aimTriggered);
             _animator.SetBool("Shoot",_shootTriggered);
             _animator.SetBool("aimingBackwards",_aimingBackwards);
+            _animator.SetBool("Reload",_reloadTriggered);
         }
         _animator.SetBool("Melee",_meleeTriggered);
         _finalSpeed = 0;
@@ -133,7 +144,7 @@ public class Player : MonoBehaviour
     /**
      * 
      */
-    void calculateMovementAndAnimations()
+    private void CalculateMovementAndAnimations()
     {
         if (_walkTriggered)
         {
@@ -169,31 +180,31 @@ public class Player : MonoBehaviour
                 _characterController.SimpleMove(new Vector3(movementPositionVector.x*_finalSpeed,0f,
                     movementPositionVector.z*_finalSpeed));
 
-            changePlayerLookDirection(movementPositionVector,false);
+            ChangePlayerLookDirection(movementPositionVector,false);
         }
         else
         {
             if (lookTriggered)
             {
                 Vector2 rotationPositionVector = _lookReference.action.ReadValue<Vector2>();
-                changePlayerLookDirection(new Vector3(rotationPositionVector.x,0f,rotationPositionVector.y),true);
+                ChangePlayerLookDirection(new Vector3(rotationPositionVector.x,0f,rotationPositionVector.y),true);
             }
         }
 
     }
 
-    void StartWalkActions(InputAction.CallbackContext ctx)
+    private void StartWalkActions(InputAction.CallbackContext ctx)
     {
         _walkTriggered = true;
     }
 
-    void StopWalkActions(InputAction.CallbackContext ctx)
+    private void StopWalkActions(InputAction.CallbackContext ctx)
     {
         _walkTriggered = false;
         _finalSpeed = 0f;
     }
 
-    void StartJumpAction(InputAction.CallbackContext ctx)
+    private void StartJumpAction(InputAction.CallbackContext ctx)
     {
     }
     private void StopJumpActions(InputAction.CallbackContext obj)
@@ -201,30 +212,30 @@ public class Player : MonoBehaviour
         throw new NotImplementedException();
     }
     
-    void StartRunningActions(InputAction.CallbackContext ctx)
+    private void StartRunningActions(InputAction.CallbackContext ctx)
     {
         _runTriggered = !_aimTriggered;
     }
 
-    void StopRunningActions(InputAction.CallbackContext ctx)
+    private void StopRunningActions(InputAction.CallbackContext ctx)
     {
         _runTriggered = false;
         _walkTriggered = true;
     }
     
-    void StartCrouchingActions(InputAction.CallbackContext obj)
+    private void StartCrouchingActions(InputAction.CallbackContext obj)
     {
         Debug.Log("AGÁCHATE");
         _crouchTriggered = !_crouchTriggered;
 
     }
     
-    void StopCrouchingActions(InputAction.CallbackContext obj)
+    private void StopCrouchingActions(InputAction.CallbackContext obj)
     {
         //_crouchTriggered = false;
     }
     
-    void StartAimingActions(InputAction.CallbackContext obj)
+    private void StartAimingActions(InputAction.CallbackContext obj)
     {
         if (_gunInfo != null)
         {
@@ -240,61 +251,90 @@ public class Player : MonoBehaviour
 
     }
 
-    void StopAimingActions(InputAction.CallbackContext obj)
+    private void StopAimingActions(InputAction.CallbackContext obj)
     {
         _aimTriggered = false;
     }
     
-    void StartShootingActions(InputAction.CallbackContext obj)
+    private void StartShootingActions(InputAction.CallbackContext obj)
     {
-        _shootTriggered = _aimTriggered;
+        bool emptyCharger = _gunInfo.GetCurrentChargerBullets() == 0;
+        bool gunHasAmmo = _gunInfo.GetCurrentBullets()>0;
+        _shootTriggered = _aimTriggered && !emptyCharger && gunHasAmmo;
+        _reloadTriggered = _aimTriggered && emptyCharger && gunHasAmmo;
+        if (_shootTriggered)
+        {
+            _gunInfo.SetCurrentChargerBullets(false);
+            _uiActions.DecreaseGunChargerBulletsNumber(_gunInfo);
+        }
+        else if (_reloadTriggered)
+        {
+            _animator.SetBool("Reload", _reloadTriggered);
+            _gunInfo.SetCurrentChargerBullets(true);
+            _reloadTriggered = false;
+        }
+        else
+        {
+            Debug.Log("No me quedan balas.");
+        }
+
     }
     
-    void StopShootingActions(InputAction.CallbackContext obj)
+    private void StopShootingActions(InputAction.CallbackContext obj)
     {
         _shootTriggered = false;
     }
     
-    void StartMeleeActions(InputAction.CallbackContext obj)
+    private void StartMeleeActions(InputAction.CallbackContext obj)
     {
         _meleeTriggered = true;
         Debug.Log("Atacando");
     }
 
-    void StopMeleeActions(InputAction.CallbackContext obj)
+    private void StopMeleeActions(InputAction.CallbackContext obj)
     {
         _meleeTriggered = false;
     }
     
-    void StartDrawingGunActions(InputAction.CallbackContext obj)
+    private void StartDrawingGunActions(InputAction.CallbackContext obj)
     {
         _drawedGun = _gunInfo != null && !_drawedGun;
         Debug.Log(_drawedGun?"Desenfundada arma":"Enfundo arma");
-        _uiActions.ToogleGunPanelVisibility(_drawedGun);
+        _uiActions.ToogleGunPanelVisibility(_drawedGun,_gunInfo);
 
     }
-    void StopDrawingGunActions(InputAction.CallbackContext obj)
+    private void StopDrawingGunActions(InputAction.CallbackContext obj)
     {
     }
     
-   void StartLookingActions(InputAction.CallbackContext obj)
+    private void StartLookingActions(InputAction.CallbackContext obj)
    {
        lookTriggered = _aimTriggered;
-       Debug.Log(lookTriggered?"ROTANDO EN APUNTADO":"");
+      // Debug.Log(lookTriggered?"ROTANDO EN APUNTADO":"");
 
    }
 
     void StopLookingActions(InputAction.CallbackContext obj)
     {
         lookTriggered = false;
-        Debug.Log("YA NO ROTO EN APUNTADO");
+       // Debug.Log("YA NO ROTO EN APUNTADO");
+    }
+    
+    private void StartReloadingActions(InputAction.CallbackContext obj)
+    {
+        _reloadTriggered = true;
+    }
+
+    private void StopReloadingActions(InputAction.CallbackContext obj)
+    {
+        _reloadTriggered = false;
     }
 
     /**
      * Gira el personaje para que mire hacia donde se está moviendo.
      * @param movementDirecion - Me dice hacia donde me estoy moviendo.
      */
-    private void changePlayerLookDirection(Vector3 movementDirection, bool aiming)
+    private void ChangePlayerLookDirection(Vector3 movementDirection, bool aiming)
     {
         // Quaternion.LookRotation me dice qué rotación se tendría que aplicar para que el personaje mire hacia la dirección
         // que le hemos pasado. Asignamos esa rotación al componente transform.
@@ -310,9 +350,8 @@ public class Player : MonoBehaviour
         if (!hit.gameObject.CompareTag("Gun")) return;
         Debug.Log("El jugador ha conseguido el arma.");
         _gunInfo = hit.gameObject.GetComponent<Gun>();
-        Debug.Log("Info de arma obtenida: Capacidad del cargador: " + _gunInfo.GetGunChargertCapacity() + "/n Balas totales: " + _gunInfo.GetCurrentBullets());
         hit.gameObject.gameObject.SetActive(false);
         _drawedGun = true;
-        _uiActions.ToogleGunPanelVisibility(_drawedGun);
+        _uiActions.ToogleGunPanelVisibility(_drawedGun,_gunInfo);
     }
 }

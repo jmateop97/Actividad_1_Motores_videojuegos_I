@@ -6,12 +6,21 @@ public class Gun : MonoBehaviour
 {
     
     [SerializeField] 
-    private short gunChargerCapacity;
+    private int gunChargerCapacity;
     [SerializeField] 
-    private short currentBullets;
+    private int currentBullets;
     [SerializeField] 
     private int currentChargerBullets;
-    
+    private int _bulletsInInventory;
+
+    private void Awake()
+    {
+        if (currentBullets > 0)
+        {
+            _bulletsInInventory = currentBullets -  currentChargerBullets;
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,23 +37,60 @@ public class Gun : MonoBehaviour
         //Debug.Log("El componente " + collision.gameObject.name + "ha chocado con el arma.");
     }
 
-    public short GetGunChargertCapacity()
+    public int GetGunChargertCapacity()
     {
         return gunChargerCapacity;
     }
     
-    public short GetCurrentBullets()
+    public int GetCurrentBullets()
     {
         return currentBullets;
-    }
+    }  
     
     public int GetCurrentChargerBullets()
     {
         return currentChargerBullets;
     }
 
-    public void SetCurrentChargerBullets()
+    public void SetCurrentChargerBullets(bool reload)
     {
-        currentChargerBullets -= 1;
+        if (reload)
+        {
+            Reload();
+        }
+        else
+        {
+            currentChargerBullets -= 1;
+            currentBullets -= 1;
+        }
+         
+    }
+
+    public void Reload()
+    {
+        currentChargerBullets = gunChargerCapacity > currentBullets ? currentBullets : gunChargerCapacity;
+        currentBullets = currentBullets - 1 < 0 ? 0 : currentBullets;
+        _bulletsInInventory = _bulletsInInventory - gunChargerCapacity <= 0
+            ? 0 
+            : _bulletsInInventory - gunChargerCapacity;
+    }
+    
+    public void SetCurrentBullets()
+    {
+        currentBullets -= 1;
+    }
+
+    public int GetBulletsInInventory()
+    {
+        return _bulletsInInventory;
+    }
+
+    /**
+     * Only called when you find bullets for a weapon
+     */
+    public void SetBulletsInInventory(int value)
+    {
+        _bulletsInInventory = value;
+        currentBullets+= value;
     }
 }

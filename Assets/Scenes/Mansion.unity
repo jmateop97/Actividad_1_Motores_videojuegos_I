@@ -55685,6 +55685,7 @@ MonoBehaviour:
   _meleeReference: {fileID: -6904777040380007207, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _drawGunReference: {fileID: 7322465718600541460, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
   _lookReference: {fileID: -4786023801708338588, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
+  _reloadReference: {fileID: -3133499687631237677, guid: 9d6f00b665efe404182d115eb6fe49ee, type: 3}
 --- !u!143 &430820094
 CharacterController:
   m_ObjectHideFlags: 0
@@ -72277,7 +72278,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI_actions
   gunPanel: {fileID: 1127409848}
   currentGunChargerBullets: {fileID: 835509164}
-  totalGunChargerBullets: {fileID: 1586763774}
+  totalGunBullets: {fileID: 1586763774}
 --- !u!1001 &465829215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -196594,8 +196595,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   gunChargerCapacity: 12
-  currentBullets: 10
-  currentChargerBullets: 0
+  currentBullets: 25
+  currentChargerBullets: 12
 --- !u!54 &1595051813
 Rigidbody:
   m_ObjectHideFlags: 0

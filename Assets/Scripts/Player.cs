@@ -140,7 +140,7 @@ public class Player : MonoBehaviour
         _animator.SetBool("Melee",_meleeTriggered);
         _finalSpeed = 0;
     }
-    
+
     /**
      * 
      */
@@ -261,17 +261,14 @@ public class Player : MonoBehaviour
         bool emptyCharger = _gunInfo.GetCurrentChargerBullets() == 0;
         bool gunHasAmmo = _gunInfo.GetCurrentBullets()>0;
         _shootTriggered = _aimTriggered && !emptyCharger && gunHasAmmo;
-        _reloadTriggered = _aimTriggered && emptyCharger && gunHasAmmo;
         if (_shootTriggered)
         {
             _gunInfo.SetCurrentChargerBullets(false);
             _uiActions.DecreaseGunChargerBulletsNumber(_gunInfo);
         }
-        else if (_reloadTriggered)
+        else if (_aimTriggered && emptyCharger && gunHasAmmo)
         {
-            _animator.SetBool("Reload", _reloadTriggered);
-            _gunInfo.SetCurrentChargerBullets(true);
-            _reloadTriggered = false;
+            _reloadTriggered = true;
         }
         else
         {
@@ -322,7 +319,7 @@ public class Player : MonoBehaviour
     
     private void StartReloadingActions(InputAction.CallbackContext obj)
     {
-        _reloadTriggered = true;
+        _reloadTriggered = _gunInfo != null;
     }
 
     private void StopReloadingActions(InputAction.CallbackContext obj)
@@ -353,5 +350,12 @@ public class Player : MonoBehaviour
         hit.gameObject.gameObject.SetActive(false);
         _drawedGun = true;
         _uiActions.ToogleGunPanelVisibility(_drawedGun,_gunInfo);
+    }
+
+    public void ReloadGun()
+    {
+        _gunInfo.SetCurrentChargerBullets(true);
+        _uiActions.DecreaseGunChargerBulletsNumber(_gunInfo);
+        _reloadTriggered = false;
     }
 }

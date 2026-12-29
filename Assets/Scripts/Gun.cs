@@ -66,7 +66,7 @@ public class Gun : MonoBehaviour
          
     }
 
-    public void Reload()
+    private void Reload()
     {
         currentChargerBullets = gunChargerCapacity > currentBullets ? currentBullets : gunChargerCapacity;
         currentBullets = currentBullets - 1 < 0 ? 0 : currentBullets;
